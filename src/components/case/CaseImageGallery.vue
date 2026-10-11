@@ -118,6 +118,10 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+/* =========================================
+   GALLERY
+========================================= */
+
 .case-gallery {
   display: grid;
 
@@ -146,8 +150,16 @@ onBeforeUnmount(() => {
   grid-column: 1 / -1;
 }
 
+/* =========================================
+   IMAGE PREVIEW
+========================================= */
+
 .case-gallery__visual {
   position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 1 / 1;
 
   overflow: hidden;
 
@@ -162,7 +174,9 @@ onBeforeUnmount(() => {
   display: block;
 
   width: 100%;
-  height: auto;
+  height: 100%;
+
+  object-fit: contain;
 
   transition: transform 0.55s var(--ease-soft);
 }
@@ -170,6 +184,10 @@ onBeforeUnmount(() => {
 .case-gallery__item:hover .case-gallery__visual img {
   transform: scale(1.015);
 }
+
+/* =========================================
+   ZOOM LABEL
+========================================= */
 
 .case-gallery__zoom {
   position: absolute;
@@ -207,6 +225,10 @@ onBeforeUnmount(() => {
 
   transform: translateY(0);
 }
+
+/* =========================================
+   CAPTION
+========================================= */
 
 .case-gallery__caption {
   padding: 14px 4px 0;
@@ -308,9 +330,11 @@ onBeforeUnmount(() => {
   display: block;
 
   width: auto;
+
   max-width: 100%;
 
   height: auto;
+
   max-height: calc(100vh - 170px);
 
   margin: 0 auto;
@@ -377,6 +401,10 @@ onBeforeUnmount(() => {
     grid-column: auto;
   }
 
+  .case-gallery__visual {
+    aspect-ratio: 1 / 1;
+  }
+
   .case-gallery__zoom {
     opacity: 1;
 
@@ -387,6 +415,10 @@ onBeforeUnmount(() => {
     padding: 70px 14px 20px;
   }
 }
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .case-gallery__visual img,

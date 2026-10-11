@@ -368,14 +368,14 @@ const findings = [
 ========================================= */
 
 const finalGallery = [
-  {
-    src: "/images/next/next_homepage_live.webp",
-    alt: "NEXT final homepage design",
-    label: "Final result",
-    caption:
-      "The final responsive website direction developed during the client project.",
-    wide: true,
-  },
+  // {
+  //   src: "/images/next/next_homepage_live.webp",
+  //   alt: "NEXT final homepage design",
+  //   label: "Final result",
+  //   caption:
+  //     "The final responsive website direction developed during the client project.",
+  //   wide: true,
+  // },
   {
     src: "/images/next/next_wireframe_mobile_webdesign.webp",
     alt: "NEXT final responsive interface",
@@ -384,11 +384,28 @@ const finalGallery = [
       "The final interface combines a clearer content hierarchy with the stronger visual identity.",
   },
   {
-    src: "/images/next/next_hero_live.webp",
+    src: "/images/next/next_homepage_live.webp",
     alt: "NEXT final website design",
     label: "Final website",
     caption:
       "The design was created to remain approachable for young people while still feeling trustworthy to schools and professionals.",
+  },
+];
+
+const personalContributionGallery = [
+  {
+    src: "/images/next/homepage_webdesign.webp",
+    alt: "Project NEXT homepage designed by Yasmin",
+    label: "Homepage",
+    caption:
+      "I designed the homepage independently, translating the visual identity into a clear and engaging introduction to NEXT.",
+  },
+  {
+    src: "/images/next/aanmelding_webdesign.webp",
+    alt: "Project NEXT application page designed by Yasmin",
+    label: "Application page",
+    caption:
+      "I independently designed the application page, focusing on a clear structure and an understandable path towards registration.",
   },
 ];
 
@@ -1383,13 +1400,22 @@ const figmaEmbedUrl =
         </article>
       </div>
 
-      <div class="asset-placeholder reveal">
-        <span> Images to add later </span>
+      <!-- <div class="asset-image-grid reveal">
+        <img
+          src="/images/next/homepage_webdesign.webp"
+          alt="Project NEXT homepage design"
+        />
 
-        <p>
-          Screenshots of the pages, wireframes or components you personally
-          designed and built
-        </p>
+        <img
+          src="/images/next/aanmelding_webdesign.webp"
+          alt="Project NEXT application page design"
+        />
+      </div> -->
+      <div class="gallery-wrap reveal">
+        <CaseImageGallery
+          :images="personalContributionGallery"
+          label="NEXT pages designed by Yasmin"
+        />
       </div>
     </section>
 
@@ -2564,6 +2590,28 @@ const figmaEmbedUrl =
   opacity: 0.72;
 }
 
+.asset-image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+
+  margin-top: 80px;
+}
+
+.asset-image-grid img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  aspect-ratio: 1 / 1;
+
+  object-fit: contain;
+
+  border-radius: 26px;
+
+  background: #efefeb;
+}
 /* =========================================
    TEAM
 ========================================= */
@@ -2924,6 +2972,12 @@ const figmaEmbedUrl =
 
   .selected-logo-note > div {
     max-width: 100%;
+  }
+
+  @media (max-width: 650px) {
+    .asset-image-grid {
+      grid-template-columns: 1fr;
+    }
   }
 }
 </style>

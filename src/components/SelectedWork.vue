@@ -38,12 +38,27 @@ useScrollReveal(root, ".reveal", {
 
 const projects = [
   {
+    title: "NEXT",
+
+    description:
+      "A real client project combining branding, UX/UI, front-end development and a responsive CMS website.",
+
+    image: "/images/projects/next.png",
+
+    alt: "NEXT branding and responsive website design",
+
+    tags: ["Branding", "Web Design", "Frontend", "CMS"],
+
+    path: "/projects/next",
+  },
+
+  {
     title: "Cinema Lumière App",
 
     description:
       "A UX/UI and interaction design case study for a mobile cinema app, from research and prototyping to usability testing.",
 
-    image: "/images/projects/lumiere.jpg",
+    image: "/images/projects/lumiere.png",
 
     alt: "Cinema Lumière mobile app UX/UI design",
 
@@ -58,28 +73,13 @@ const projects = [
     description:
       "An accessibility-focused redesign using WCAG AA, inclusive design and user-centred design principles.",
 
-    image: "/images/projects/accessibility.jpg",
+    image: "/images/projects/cafecrema.png",
 
     alt: "Café Crèma accessible mobile website redesign",
 
     tags: ["User Research", "Accessibility", "Inclusive Design"],
 
     path: "/projects/accessibility",
-  },
-
-  {
-    title: "NEXT",
-
-    description:
-      "A real client project combining branding, UX/UI, front-end development and a responsive CMS website.",
-
-    image: "/images/projects/next.jpg",
-
-    alt: "NEXT branding and responsive website design",
-
-    tags: ["Branding", "Web Design", "Frontend", "CMS"],
-
-    path: "/projects/next",
   },
 ];
 </script>

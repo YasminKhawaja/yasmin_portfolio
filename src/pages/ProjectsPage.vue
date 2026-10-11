@@ -22,7 +22,7 @@ const projects = [
     description:
       "A real client case study combining branding, UX/UI design, front-end development and a responsive CMS website.",
 
-    image: "/images/projects/next.jpg",
+    image: "/images/projects/next.png",
 
     alt: "NEXT branding and responsive website case study",
 
@@ -37,7 +37,7 @@ const projects = [
     description:
       "A UX/UI and interaction design case study for a mobile cinema app, including research, prototyping and usability testing.",
 
-    image: "/images/projects/lumiere.jpg",
+    image: "/images/projects/lumiere.png",
 
     alt: "Cinema Lumière mobile app UX/UI case study",
 
@@ -52,7 +52,7 @@ const projects = [
     description:
       "An accessibility-focused UX case study exploring WCAG AA, inclusive design and user-centred design principles.",
 
-    image: "/images/projects/accessibility.jpg",
+    image: "/images/projects/cafecrema.png",
 
     alt: "Café Crèma accessibility and inclusive design case study",
 
