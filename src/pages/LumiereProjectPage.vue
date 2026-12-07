@@ -3,12 +3,13 @@ import { ref } from "vue";
 
 import { useScrollReveal } from "../composables/useScrollReveal";
 
-import StickyImageStack from "../components/case/StickyImageStack.vue";
 import CaseImageGallery from "../components/case/CaseImageGallery.vue";
 import CaseProgress from "../components/case/CaseProgress.vue";
 import BackToTop from "../components/case/BackToTop.vue";
 import TiltSurface from "../components/ui/TiltSurface.vue";
 import IconArrowUpRight from "../components/ui/IconArrowUpRight.vue";
+
+const heroImageDialog = ref(null);
 
 /* =========================================
    SECTION REFS
@@ -24,8 +25,6 @@ const wireframes = ref(null);
 const highFidelity = ref(null);
 const interactions = ref(null);
 const variables = ref(null);
-const testing = ref(null);
-const refine = ref(null);
 const finalResult = ref(null);
 const role = ref(null);
 const reflection = ref(null);
@@ -68,16 +67,8 @@ const progressSteps = [
     label: "Interactions",
   },
   {
-    id: "lumiere-testing",
-    label: "Testing",
-  },
-  {
-    id: "lumiere-refine",
-    label: "Refine",
-  },
-  {
     id: "lumiere-final",
-    label: "Final result",
+    label: "Interactive prototypes",
   },
   {
     id: "lumiere-role",
@@ -104,8 +95,6 @@ const progressSteps = [
   highFidelity,
   interactions,
   variables,
-  testing,
-  refine,
   finalResult,
   role,
   reflection,
@@ -148,7 +137,7 @@ const timeline = [
   {
     number: "06",
     title: "Variables & interactions",
-    text: "Add dynamic states, ticket logic, profile changes and light/dark mode.",
+    text: "Add dynamic states, ticket logic and light/dark mode.",
   },
   {
     number: "07",
@@ -190,26 +179,50 @@ const uxLaws = [
 ];
 
 /* =========================================
-   BENCHMARK STACK
-========================================= */
-
-const benchmarkImages = ["/images/lumiere/benchmarking_webdesign.webp"];
-
-/* =========================================
    USER STORIES GALLERY
 
-   Add your own WebP exports later.
+   Image filenames must match public/images/lumiere/.
 ========================================= */
 
-const userStoryGallery = [];
+const userStoryGallery = [
+  {
+    src: "/images/lumiere/user_stories.png",
+    alt: "Cinema Lumière user stories and acceptance criteria",
+    label: "User stories",
+    caption: "User goals and acceptance criteria.",
+    wide: true,
+  },
+];
 
-/* =========================================
-   FLOWCHART GALLERY
+const flowchartGallery = [
+  {
+    src: "/images/lumiere/flow_chart.png",
+    alt: "Cinema Lumière app user flowchart",
+    label: "User flowchart",
+    caption: "Mapping the main routes through the app.",
+    wide: true,
+  },
+];
 
-   Add your own WebP exports later.
-========================================= */
+const groupWireframeGallery = [
+  {
+    src: "/images/lumiere/groepswireframes.png",
+    alt: "Group low-fidelity wireframes for Cinema Lumière",
+    label: "Group wireframes",
+    caption: "The shared low-fidelity foundation.",
+    wide: true,
+  },
+];
 
-const flowchartGallery = [];
+const highFidelityGallery = [
+  {
+    src: "/images/lumiere/high_fidelity.png",
+    alt: "Individual high-fidelity mobile app design for Cinema Lumière",
+    label: "High-fidelity design",
+    caption: "My individual visual direction for the Cinema Lumière app.",
+    wide: true,
+  },
+];
 
 /* =========================================
    MOSCOW
@@ -236,42 +249,6 @@ const outOfScope = [
   "Pre-ordering snacks",
   "Favourite cinema",
 ];
-
-/* =========================================
-   STRUCTURE STACK
-========================================= */
-
-const structureImages = [
-  "/images/lumiere/moodboard-04.jpg",
-  "/images/lumiere/moodboard-05.jpg",
-  "/images/lumiere/moodboard-06.jpg",
-];
-
-/* =========================================
-   GROUP WIREFRAMES
-
-   Add sharp exports later.
-========================================= */
-
-const groupWireframeGallery = [];
-
-/* =========================================
-   WIREFRAME / PROTOTYPE STACK
-========================================= */
-
-const prototypeImages = [
-  "/images/lumiere/moodboard-07.jpg",
-  "/images/lumiere/moodboard-08.jpg",
-  "/images/lumiere/moodboard-09.jpg",
-];
-
-/* =========================================
-   HIGH FIDELITY
-
-   Add your individual screen exports here.
-========================================= */
-
-const highFidelityGallery = [];
 
 /* =========================================
    FUNCTIONALITIES
@@ -321,17 +298,34 @@ const functionalityCards = [
    }
 ========================================= */
 
-const interactionVideos = [];
+// Fill in src with /videos/lumiere/your-video.mp4 when ready.
+const interactionVideos = [
+  { src: "", title: "Search", caption: "Find films quickly." },
+  { src: "", title: "Favorites", caption: "Save films for later." },
+  { src: "", title: "My tickets", caption: "Access purchased tickets." },
+  { src: "", title: "Notifications", caption: "Manage notifications." },
+  {
+    src: "",
+    title: "Ticket booking",
+    caption: "Select tickets and update the total price.",
+  },
+  {
+    src: "",
+    title: "Feedback states",
+    caption: "See contextual feedback during a flow.",
+  },
+  {
+    src: "",
+    title: "Light & dark mode",
+    caption: "Switch between interface themes.",
+  },
+];
 
 /* =========================================
    VARIABLES
 ========================================= */
 
 const variableCards = [
-  {
-    title: "Profile picture",
-    text: "A variable allows the selected profile image to update immediately across the account experience.",
-  },
   {
     title: "Ticket quantity",
     text: "Plus and minus controls change the number of tickets and update the total price.",
@@ -345,80 +339,6 @@ const variableCards = [
     text: "Dynamic values help keep components and interactions consistent throughout the prototype.",
   },
 ];
-
-/* =========================================
-   USER TESTING
-========================================= */
-
-const testTasks = [
-  "Order three student tickets",
-  "Find current and previous tickets",
-  "Locate the watchlist",
-  "Remove notifications",
-  "Switch light and dark mode",
-  "Edit profile information",
-  "Explore analytics",
-  "Give feedback on light mode",
-];
-
-const testResults = [
-  {
-    value: "9 / 10",
-    text: "successfully completed the student ticket flow",
-  },
-  {
-    value: "100%",
-    text: "found current and previous tickets",
-  },
-  {
-    value: "10 / 10",
-    text: "found and used the dark/light mode toggle",
-  },
-];
-
-const testingFindings = [
-  {
-    title: "Account vs tickets",
-    finding: "One participant confused Mijn tickets with Mijn account.",
-    change:
-      "The visual treatment of both sections needed a clearer distinction.",
-  },
-  {
-    title: "Light mode",
-    finding:
-      "The light interface remained usable, but some users felt the yellow accents were slightly too bright.",
-    change:
-      "The accent treatment was refined to improve readability and visual comfort.",
-  },
-];
-
-/* =========================================
-   TESTING STACK
-========================================= */
-
-const testingImages = [
-  "/images/lumiere/moodboard-10.jpg",
-  "/images/lumiere/moodboard-11.jpg",
-  "/images/lumiere/moodboard-12.jpg",
-];
-
-/* =========================================
-   FINAL STACK
-========================================= */
-
-const finalImages = [
-  "/images/lumiere/moodboard-13.jpg",
-  "/images/lumiere/moodboard-14.jpg",
-  "/images/lumiere/moodboard-15.jpg",
-];
-
-/* =========================================
-   FINAL SCREEN GALLERY
-
-   Add your sharp app screen exports here.
-========================================= */
-
-const finalScreenGallery = [];
 
 /* =========================================
    FIGMA PROTOTYPES
@@ -450,7 +370,6 @@ const returningUserPrototype =
       <div class="case-hero__tags reveal">
         <span>UX/UI design</span>
         <span>Interaction design</span>
-        <span>UX laws</span>
         <span>Usability testing</span>
         <span>Figma variables</span>
       </div>
@@ -466,15 +385,9 @@ const returningUserPrototype =
           </h2>
 
           <p class="case-hero__intro reveal">
-            For this school project, I designed a mobile app concept for Cinema
-            Lumière Mechelen with a focus on UX/UI, interaction design and
-            usability.
-          </p>
-
-          <p class="case-hero__intro reveal">
-            The project combined UX laws, benchmarking, user stories,
-            information architecture, wireframes, Figma variables, high-fidelity
-            prototyping and usability testing.
+            I designed a mobile app concept for Cinema Lumière Mechelen, making
+            it easier to discover films, book tickets and manage the cinema
+            experience in one place.
           </p>
         </div>
 
@@ -517,45 +430,62 @@ const returningUserPrototype =
     ====================================== -->
 
     <section class="case-wide-visual">
+      <button
+        type="button"
+        class="hero-image-trigger"
+        aria-label="Enlarge Cinema Lumière hero image"
+        @click="heroImageDialog?.showModal()"
+      >
+        <img
+          src="/images/lumiere/hero_webdesign.webp"
+          alt="Cinema Lumière mobile app UX/UI case study"
+        />
+      </button>
+    </section>
+    <dialog
+      ref="heroImageDialog"
+      class="hero-image-dialog"
+      aria-label="Cinema Lumière hero image"
+      @click.self="heroImageDialog?.close()"
+    >
+      <button
+        type="button"
+        class="hero-image-close"
+        aria-label="Close image"
+        @click="heroImageDialog?.close()"
+      >
+        ×
+      </button>
       <img
         src="/images/lumiere/hero_webdesign.webp"
         alt="Cinema Lumière mobile app UX/UI case study"
       />
-    </section>
+    </dialog>
 
     <!-- =====================================
          PROJECT OVERVIEW
     ====================================== -->
 
-    <section ref="overview" class="section text-section">
+    <section ref="overview" class="section text-section project-overview">
       <p class="section-kicker reveal">Project overview</p>
 
       <div class="text-section__grid">
-        <h2 class="reveal">
-          From an existing cinema website to a complete mobile experience.
-        </h2>
+        <h2 class="reveal">From cinema website to mobile experience.</h2>
 
         <div>
           <p class="large-copy reveal">
-            The project started with analysis rather than interface design.
+            Research together. Design individually.
           </p>
 
           <p class="reveal">
-            We first evaluated the existing Cinema Lumière experience and
-            explored where users could experience friction during common
-            cinema-related tasks.
+            We explored the existing cinema experience as a group, identifying
+            user needs and developing a shared wireframe structure.
           </p>
 
           <p class="reveal">
-            The group phase focused on UX research, structure and wireframes.
-            Afterwards, each student developed an individual high-fidelity
-            mobile app direction.
-          </p>
-
-          <p class="reveal">
-            My final concept included ticket flows, search, favorites,
-            notifications, account management, feedback states, Figma variables
-            and an adjustable light and dark mode.
+            I then translated this foundation into my own high-fidelity mobile
+            app, focusing on intuitive interactions, visual consistency and
+            usability.
           </p>
         </div>
       </div>
@@ -679,23 +609,6 @@ const returningUserPrototype =
     </section>
 
     <!-- =====================================
-         BENCHMARK STACK
-    ====================================== -->
-
-    <section class="stack-section">
-      <div class="section stack-heading">
-        <p>Benchmarking &amp; UX analysis</p>
-
-        <h2>Finding patterns before creating new ones.</h2>
-      </div>
-
-      <StickyImageStack
-        :images="benchmarkImages"
-        alt-prefix="Cinema Lumière UX benchmarking"
-      />
-    </section>
-
-    <!-- =====================================
          USER STORIES
     ====================================== -->
 
@@ -734,12 +647,6 @@ const returningUserPrototype =
           label="Cinema Lumière user stories"
         />
       </div>
-
-      <div v-else class="asset-placeholder reveal">
-        <span> Image to add later </span>
-
-        <p>Export your user stories from FigJam or Figma as a sharp WebP.</p>
-      </div>
     </section>
 
     <!-- =====================================
@@ -770,17 +677,11 @@ const returningUserPrototype =
         </div>
       </div>
 
-      <div v-if="flowchartGallery.length" class="gallery-wrap">
+      <div class="gallery-wrap">
         <CaseImageGallery
           :images="flowchartGallery"
           label="Cinema Lumière flowchart"
         />
-      </div>
-
-      <div v-else class="asset-placeholder">
-        <span> Image to add later </span>
-
-        <p>Flowchart / main user flows</p>
       </div>
     </section>
 
@@ -861,19 +762,6 @@ const returningUserPrototype =
       </div>
     </section>
 
-    <section class="stack-section">
-      <div class="section stack-heading">
-        <p>Information architecture</p>
-
-        <h2>Giving the app a logical backbone.</h2>
-      </div>
-
-      <StickyImageStack
-        :images="structureImages"
-        alt-prefix="Cinema Lumière information architecture"
-      />
-    </section>
-
     <!-- =====================================
          GROUP WIREFRAMES
     ====================================== -->
@@ -909,35 +797,12 @@ const returningUserPrototype =
         </div>
       </div>
 
-      <div v-if="groupWireframeGallery.length" class="gallery-wrap reveal">
+      <div class="gallery-wrap">
         <CaseImageGallery
           :images="groupWireframeGallery"
           label="Cinema Lumière group wireframes"
         />
       </div>
-
-      <div v-else class="asset-placeholder reveal">
-        <span> Images to add later </span>
-
-        <p>Group wireframes — overview and important flows</p>
-      </div>
-    </section>
-
-    <!-- =====================================
-         PROTOTYPE STACK
-    ====================================== -->
-
-    <section class="stack-section">
-      <div class="section stack-heading">
-        <p>Flows, wireframes &amp; early prototype</p>
-
-        <h2>Structure came before visual polish.</h2>
-      </div>
-
-      <StickyImageStack
-        :images="prototypeImages"
-        alt-prefix="Cinema Lumière wireframes and early prototype"
-      />
     </section>
 
     <!-- =====================================
@@ -976,19 +841,11 @@ const returningUserPrototype =
         </div>
       </div>
 
-      <div v-if="highFidelityGallery.length" class="gallery-wrap reveal">
+      <div class="gallery-wrap">
         <CaseImageGallery
           :images="highFidelityGallery"
-          label="Cinema Lumière high fidelity app screens"
+          label="Cinema Lumière individual high-fidelity design"
         />
-      </div>
-
-      <div v-else class="asset-placeholder reveal">
-        <span> Screens to add later </span>
-
-        <p>
-          Add your strongest high-fidelity app screens here as WebP exports.
-        </p>
       </div>
     </section>
 
@@ -1051,39 +908,34 @@ const returningUserPrototype =
         </p>
       </div>
 
-      <div v-if="interactionVideos.length" class="video-grid">
+      <div class="video-grid">
         <figure
           v-for="video in interactionVideos"
-          :key="video.src"
+          :key="video.title"
           class="video-card"
         >
           <div class="video-card__frame">
-            <video controls playsinline preload="metadata">
+            <video
+              v-if="video.src"
+              :key="video.src"
+              controls
+              playsinline
+              preload="metadata"
+              :aria-label="video.title"
+            >
               <source :src="video.src" type="video/mp4" />
-
               Your browser does not support this video.
             </video>
+            <div v-else class="video-placeholder">
+              <span aria-hidden="true">▷</span>
+              <p>Video coming soon</p>
+            </div>
           </div>
-
           <figcaption>
-            <strong>
-              {{ video.title }}
-            </strong>
-
-            <p v-if="video.caption">
-              {{ video.caption }}
-            </p>
+            <strong>{{ video.title }}</strong>
+            <p>{{ video.caption }}</p>
           </figcaption>
         </figure>
-      </div>
-
-      <div v-else class="asset-placeholder">
-        <span> Videos to add later </span>
-
-        <p>
-          Favorites · ticket flow · notifications · pop-ups · profile photo ·
-          light/dark mode
-        </p>
       </div>
     </section>
 
@@ -1111,8 +963,8 @@ const returningUserPrototype =
           </p>
 
           <p class="reveal">
-            I used them for interactions such as profile images, ticket
-            quantities, prices and switching between light and dark mode.
+            I used them to update ticket quantities and prices dynamically, and
+            to switch between light and dark mode.
           </p>
         </div>
       </div>
@@ -1139,234 +991,14 @@ const returningUserPrototype =
     </section>
 
     <!-- =====================================
-         TESTING
-    ====================================== -->
-
-    <section id="lumiere-testing" ref="testing" class="section testing-section">
-      <p class="section-kicker reveal">09 · Usability testing</p>
-
-      <div class="text-section__grid">
-        <h2 class="reveal">
-          Ten participants tested the high-fidelity prototype.
-        </h2>
-
-        <div>
-          <p class="large-copy reveal">
-            The goal was to see whether the main flows were understandable
-            without extra explanation.
-          </p>
-
-          <p class="reveal">
-            Participants completed practical tasks covering tickets, navigation,
-            account features, watchlists, notifications and interface
-            preferences.
-          </p>
-        </div>
-      </div>
-
-      <div class="testing-grid">
-        <article
-          v-for="(task, index) in testTasks"
-          :key="task"
-          class="testing-card reveal"
-        >
-          <span>
-            {{ String(index + 1).padStart(2, "0") }}
-          </span>
-
-          <p>
-            {{ task }}
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- =====================================
-         TESTING STACK
-    ====================================== -->
-
-    <section class="stack-section">
-      <div class="section stack-heading">
-        <p>Usability testing</p>
-
-        <h2>Observe first. Improve second.</h2>
-      </div>
-
-      <StickyImageStack
-        :images="testingImages"
-        alt-prefix="Cinema Lumière usability testing"
-      />
-    </section>
-
-    <!-- =====================================
-         TEST RESULTS
-    ====================================== -->
-
-    <section class="section results-section">
-      <p class="section-kicker">Test results</p>
-
-      <h2>The main structure already worked well.</h2>
-
-      <div class="results-grid">
-        <article
-          v-for="result in testResults"
-          :key="result.value"
-          class="result-card"
-        >
-          <strong>
-            {{ result.value }}
-          </strong>
-
-          <p>
-            {{ result.text }}
-          </p>
-        </article>
-      </div>
-
-      <div class="findings-list">
-        <article
-          v-for="(finding, index) in testingFindings"
-          :key="finding.title"
-          class="finding"
-        >
-          <span class="finding__number">
-            {{ String(index + 1).padStart(2, "0") }}
-          </span>
-
-          <div>
-            <h3>
-              {{ finding.title }}
-            </h3>
-
-            <div class="finding__columns">
-              <div>
-                <span> Finding </span>
-
-                <p>
-                  {{ finding.finding }}
-                </p>
-              </div>
-
-              <div>
-                <span> Change </span>
-
-                <p>
-                  {{ finding.change }}
-                </p>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- =====================================
-         REFINE
-    ====================================== -->
-
-    <section id="lumiere-refine" ref="refine" class="section text-section">
-      <p class="section-kicker reveal">10 · Refine</p>
-
-      <div class="text-section__grid">
-        <h2 class="reveal">Not every test result needs a complete redesign.</h2>
-
-        <div>
-          <p class="large-copy reveal">
-            Most important user flows already worked, so the final iteration
-            focused on smaller usability improvements.
-          </p>
-
-          <p class="reveal">
-            I adjusted the visual distinction between account and ticket
-            sections after one participant confused the two.
-          </p>
-
-          <p class="reveal">
-            I also refined the yellow accent treatment in light mode after
-            feedback about brightness and visual comfort.
-          </p>
-
-          <p class="reveal">
-            The high-fidelity interface was additionally reviewed through
-            Nielsen heuristics and C.R.A.P. principles to identify consistency,
-            hierarchy and usability improvements.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================
-         FINAL STACK
-    ====================================== -->
-
-    <section class="stack-section">
-      <div class="section stack-heading">
-        <p>Refined prototype</p>
-
-        <h2>
-          Improving the experience without redesigning what already worked.
-        </h2>
-      </div>
-
-      <StickyImageStack
-        :images="finalImages"
-        alt-prefix="Cinema Lumière refined mobile app"
-      />
-    </section>
-
-    <!-- =====================================
-         FINAL RESULT
-    ====================================== -->
-
-    <section id="lumiere-final" ref="finalResult" class="section final-section">
-      <p class="section-kicker reveal">11 · Final result</p>
-
-      <h2 class="reveal">
-        One app, two user contexts and a complete cinema journey.
-      </h2>
-
-      <p class="final-intro reveal">
-        The final mobile app combines film discovery, tickets, favorites,
-        notifications, profile management, dynamic variables and light/dark mode
-        in one consistent UX/UI system.
-      </p>
-
-      <div class="final-tags">
-        <span> Film discovery </span>
-
-        <span> Ticket flows </span>
-
-        <span> Favorites </span>
-
-        <span> Variables </span>
-
-        <span> Light &amp; dark mode </span>
-
-        <span> Micro-interactions </span>
-      </div>
-
-      <div v-if="finalScreenGallery.length" class="gallery-wrap reveal">
-        <CaseImageGallery
-          :images="finalScreenGallery"
-          label="Cinema Lumière final app screens"
-        />
-      </div>
-
-      <div v-else class="asset-placeholder reveal">
-        <span> Final screens to add later </span>
-
-        <p>
-          This is where we can show every important app screen in a sharp,
-          clickable gallery.
-        </p>
-      </div>
-    </section>
-
-    <!-- =====================================
          FIGMA PROTOTYPES
     ====================================== -->
 
-    <section class="section prototype-section">
+    <section
+      id="lumiere-final"
+      ref="finalResult"
+      class="section prototype-section"
+    >
       <p class="section-kicker">Interactive prototypes</p>
 
       <div class="prototype-heading">
@@ -1951,44 +1583,6 @@ const returningUserPrototype =
 }
 
 /* =========================================
-   STACKS
-========================================= */
-
-.stack-section {
-  padding-bottom: 100px;
-}
-
-.stack-heading {
-  padding-top: 30px;
-
-  padding-bottom: 48px;
-}
-
-.stack-heading > p {
-  margin-bottom: 16px;
-
-  font-size: 11px;
-
-  letter-spacing: 0.1em;
-
-  text-transform: uppercase;
-
-  opacity: 0.48;
-}
-
-.stack-heading h2 {
-  max-width: 850px;
-
-  font-family: var(--font-heading);
-
-  font-size: clamp(34px, 5vw, 70px);
-
-  line-height: 0.98;
-
-  letter-spacing: -0.055em;
-}
-
-/* =========================================
    GALLERY / PLACEHOLDERS
 ========================================= */
 
@@ -2227,7 +1821,7 @@ const returningUserPrototype =
 
   aspect-ratio: 9 / 16;
 
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .video-card figcaption {
@@ -2265,7 +1859,7 @@ const returningUserPrototype =
 .variable-grid {
   display: grid;
 
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
   gap: 12px;
 
@@ -2308,238 +1902,6 @@ const returningUserPrototype =
   line-height: 1.5;
 
   opacity: 0.72;
-}
-
-/* =========================================
-   TESTING
-========================================= */
-
-.testing-section {
-  padding-top: 150px;
-
-  padding-bottom: 150px;
-}
-
-.testing-grid {
-  display: grid;
-
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-
-  gap: 12px;
-
-  margin-top: 85px;
-}
-
-.testing-card {
-  min-height: 200px;
-
-  display: flex;
-
-  flex-direction: column;
-
-  justify-content: space-between;
-
-  padding: 22px;
-
-  border-radius: 24px;
-
-  background: #efefeb;
-}
-
-.testing-card span {
-  font-size: 36px;
-
-  opacity: 0.13;
-}
-
-.testing-card p {
-  max-width: 210px;
-
-  font-size: 13px;
-
-  line-height: 1.5;
-}
-
-/* =========================================
-   RESULTS
-========================================= */
-
-.results-section {
-  padding-top: 80px;
-
-  padding-bottom: 160px;
-}
-
-.results-section > h2 {
-  max-width: 900px;
-
-  margin-bottom: 70px;
-
-  font-family: var(--font-heading);
-
-  font-size: clamp(44px, 6vw, 84px);
-
-  line-height: 0.95;
-
-  letter-spacing: -0.06em;
-}
-
-.results-grid {
-  display: grid;
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 14px;
-
-  margin-bottom: 90px;
-}
-
-.result-card {
-  min-height: 260px;
-
-  display: flex;
-
-  flex-direction: column;
-
-  justify-content: space-between;
-
-  padding: 28px;
-
-  border-radius: 28px;
-
-  background: var(--color-sage);
-}
-
-.result-card strong {
-  font-family: var(--font-heading);
-
-  font-size: clamp(42px, 5vw, 72px);
-
-  font-weight: 400;
-
-  letter-spacing: -0.06em;
-}
-
-.result-card p {
-  max-width: 220px;
-
-  font-size: 13px;
-
-  line-height: 1.45;
-}
-
-.findings-list {
-  border-top: 1px solid rgba(17, 17, 17, 0.15);
-}
-
-.finding {
-  display: grid;
-
-  grid-template-columns: 110px 1fr;
-
-  gap: 45px;
-
-  padding: 46px 0;
-
-  border-bottom: 1px solid rgba(17, 17, 17, 0.15);
-}
-
-.finding__number {
-  font-size: clamp(38px, 4vw, 62px);
-
-  opacity: 0.13;
-}
-
-.finding h3 {
-  margin-bottom: 30px;
-
-  font-family: var(--font-heading);
-
-  font-size: clamp(22px, 2.2vw, 31px);
-}
-
-.finding__columns {
-  display: grid;
-
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  gap: 70px;
-}
-
-.finding__columns span {
-  display: block;
-
-  margin-bottom: 10px;
-
-  font-size: 10px;
-
-  letter-spacing: 0.1em;
-
-  text-transform: uppercase;
-
-  opacity: 0.45;
-}
-
-.finding__columns p {
-  max-width: 450px;
-
-  font-size: 14px;
-
-  line-height: 1.55;
-}
-
-/* =========================================
-   FINAL
-========================================= */
-
-.final-section {
-  padding-top: 160px;
-
-  padding-bottom: 160px;
-}
-
-.final-section > h2 {
-  max-width: 1050px;
-
-  font-family: var(--font-heading);
-
-  font-size: clamp(46px, 7vw, 96px);
-
-  line-height: 0.94;
-
-  letter-spacing: -0.065em;
-}
-
-.final-intro {
-  max-width: 680px;
-
-  margin-top: 32px;
-
-  font-size: 16px;
-
-  line-height: 1.65;
-
-  opacity: 0.72;
-}
-
-.final-tags {
-  display: flex;
-
-  flex-wrap: wrap;
-
-  gap: 10px;
-
-  margin-top: 45px;
-}
-
-.final-tags span {
-  padding: 11px 16px;
-
-  border-radius: 999px;
-
-  background: var(--color-sage);
-
-  font-size: 12px;
 }
 
 /* =========================================
@@ -2871,10 +2233,6 @@ const returningUserPrototype =
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .testing-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .prototype-grid {
     grid-template-columns: 1fr;
   }
@@ -2908,8 +2266,6 @@ const returningUserPrototype =
   .text-section,
   .interaction-section,
   .variables-section,
-  .testing-section,
-  .final-section,
   .prototype-section,
   .role-section,
   .reflection-section {
@@ -2924,9 +2280,6 @@ const returningUserPrototype =
   .function-grid,
   .video-grid,
   .variable-grid,
-  .testing-grid,
-  .results-grid,
-  .finding__columns,
   .contribution-grid,
   .reflection-grid {
     grid-template-columns: 1fr;
@@ -2936,12 +2289,6 @@ const returningUserPrototype =
     min-height: 220px;
   }
 
-  .finding {
-    grid-template-columns: 1fr;
-
-    gap: 18px;
-  }
-
   .asset-placeholder {
     min-height: 280px;
   }
@@ -2949,5 +2296,88 @@ const returningUserPrototype =
   .figma-frame--mobile iframe {
     height: 70vh;
   }
+}
+/* Slightly tighter spacing for the opening sections only. */
+.case-hero {
+  padding-bottom: clamp(70px, 8vw, 100px);
+}
+
+.project-overview {
+  padding-top: clamp(65px, 8vw, 110px);
+  padding-bottom: clamp(65px, 8vw, 110px);
+}
+
+.video-card {
+  margin: 0;
+}
+.video-placeholder {
+  aspect-ratio: 9 / 16;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  background: #efefeb;
+  color: #555;
+  text-align: center;
+  padding: 20px;
+}
+.video-placeholder span {
+  font-size: 38px;
+}
+.video-placeholder p {
+  font-size: 13px;
+}
+@media (min-width: 651px) and (max-width: 950px) {
+  .video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.hero-image-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.hero-image-trigger:focus-visible {
+  outline: 3px solid #82966a;
+  outline-offset: -4px;
+}
+.hero-image-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(94vw, 1500px);
+  max-width: 94vw;
+  max-height: 94vh;
+  padding: 44px 12px 12px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  overflow: auto;
+}
+.hero-image-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+.hero-image-dialog img {
+  display: block;
+  width: 100%;
+  max-height: 82vh;
+  object-fit: contain;
+}
+.hero-image-close {
+  position: absolute;
+  top: 5px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #efefeb;
+  color: #111;
+  font-size: 26px;
+  cursor: pointer;
 }
 </style>
